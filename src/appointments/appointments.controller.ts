@@ -1,5 +1,5 @@
 import { Controller, Get, Post, Body } from '@nestjs/common';
-import type { Appointment } from './appointments.service'; // 👈 nota el "import type"
+import type { Appointment } from './appointments.service';
 import { AppointmentsService } from './appointments.service';
 
 @Controller('appointments')

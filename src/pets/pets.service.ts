@@ -1,5 +1,4 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { OwnersService } from '../owners/owners.service';
 
 @Injectable()
 export class PetsService {
@@ -42,7 +41,9 @@ export class PetsService {
     },
   ];
 
-  constructor(private ownersService: OwnersService) {}
+  private newPets: any[] = [];
+
+  constructor() {}
 
   findAll() {
     return this.pets;
@@ -50,7 +51,7 @@ export class PetsService {
 
   findById(id: number) {
     const pet = this.pets.find((p) => p.id === id);
-    if (!pet) throw new NotFoundException('Mascota no encontrada');
+    if (!pet) throw new NotFoundException('Pet not found');
     return pet;
   }
 
@@ -62,5 +63,14 @@ export class PetsService {
         (today.getTime() - last.getTime()) / (1000 * 3600 * 24 * 365);
       return diff >= 1;
     });
+  }
+
+  addPet(body: any) {
+    this.newPets.push(body);
+    return body;
+  }
+
+  getnewPets() {
+    return this.newPets;
   }
 }

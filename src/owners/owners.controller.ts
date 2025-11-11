@@ -1,4 +1,4 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Param, Post, Body } from '@nestjs/common';
 import { OwnersService } from './owners.service';
 
 @Controller('owners')
@@ -12,6 +12,14 @@ export class OwnersController {
 
   @Get(':id')
   findById(@Param('id') id: number) {
-    return this.service.findById(Number(id));
+ }
+
+  @Post('newOwners')
+  newOwners(@Body() body: any) {
+    return (this.service as any).newOwners(body);
+  }
+  @Get('newOwners')
+  getnewOwners() {
+    return (this.service as any).getnewOwners();
   }
 }

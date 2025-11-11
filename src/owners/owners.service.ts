@@ -15,7 +15,18 @@ export class OwnersService {
 
   findById(id: number) {
     const owner = this.owners.find((o) => o.id === id);
-    if (!owner) throw new NotFoundException('Dueño no encontrado');
+    if (!owner) throw new NotFoundException('Owner not found');
     return owner;
+  }
+
+  private newResponsables: any[] = [];
+
+  addOwner(body: any) {
+    this.newResponsables.push(body);
+    return body;
+  }
+
+  getnewOwner() {
+    return this.newResponsables;
   }
 }

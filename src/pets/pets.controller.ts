@@ -1,4 +1,4 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Param, Post, Body } from '@nestjs/common';
 import { PetsService } from './pets.service';
 
 @Controller('pets')
@@ -19,4 +19,14 @@ export class PetsController {
   pending() {
     return this.service.findPendingCheckup();
   }
+  @Post('newPets')
+  newPets(@Body() body: any) {
+    return (this.service as any).newPets(body);
+  }
+
+  @Get('newPets')
+  getnewPets() {
+    return (this.service as any).getnewPets();
+  }
+
 }
