@@ -19,14 +19,14 @@ export class OwnersService {
     return owner;
   }
 
-  private newResponsables: any[] = [];
+  private newOwners: any[] = [];
 
-  addOwner(body: any) {
-    this.newResponsables.push(body);
-    return body;
-  }
+addOwner(body: any) {
+  this.newOwners.push(body);
+  return body;
+}
 
-  getnewOwner() {
-    return this.newResponsables;
+getnewOwners() {
+    return this.newOwners;
   }
 }

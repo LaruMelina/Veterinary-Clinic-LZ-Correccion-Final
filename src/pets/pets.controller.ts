@@ -5,9 +5,19 @@ import { PetsService } from './pets.service';
 export class PetsController {
   constructor(private service: PetsService) {}
 
-  @Get()
-  findAll() {
-    return this.service.findAll();
+  @Post('newPets')
+  newPets(@Body() body: any) {
+    return this.service.addPet(body);
+  }
+
+  @Get('newPets')
+  getnewPets() {
+    return this.service.getnewPets();
+  }
+
+  @Get('pending/checkup')
+  pending() {
+    return this.service.findPendingCheckup();
   }
 
   @Get(':id')
@@ -15,18 +25,8 @@ export class PetsController {
     return this.service.findById(Number(id));
   }
 
-  @Get('pending/checkup')
-  pending() {
-    return this.service.findPendingCheckup();
+  @Get()
+  findAll() {
+    return this.service.findAll();
   }
-  @Post('newPets')
-  newPets(@Body() body: any) {
-    return (this.service as any).newPets(body);
-  }
-
-  @Get('newPets')
-  getnewPets() {
-    return (this.service as any).getnewPets();
-  }
-
 }
